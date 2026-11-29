@@ -1,50 +1,44 @@
-# Welcome to your Expo app 👋
+# Enterprise Management App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A multi-role enterprise management app built with Expo and React Native. It has three separate portals, **User**, **Employee** and **Admin**, each with its own login screen and dashboard. It runs on Android, iOS and the web from one TypeScript codebase.
 
-## Get started
+## Features
 
-1. Install dependencies
+| Portal | What it shows |
+|---|---|
+| User | Personal usage metrics, preferences and settings |
+| Employee | Goals, productivity metrics and assigned clients |
+| Admin | Organization revenue, user access and system-level analytics |
 
-   ```bash
-   npm install
-   ```
+- File-based routing with Expo Router (`app/login/*` and `app/dashboard/*`)
+- Tailwind-style styling through NativeWind
+- Role-based access: each portal only accepts accounts for its own role
 
-2. Start the app
+## Tech stack
 
-   ```bash
-   npx expo start
-   ```
+Expo 54 · React Native 0.81 · React 19 · Expo Router 6 · NativeWind 4 · TypeScript 5.9
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Then press `a` for Android, `i` for iOS or `w` for the web, or scan the QR code with Expo Go.
 
-## Learn more
+## Demo accounts
 
-To learn more about developing your project with Expo, look at the following resources:
+Login checks run against fictional demo accounts in [`src/data/`](src/data/) (`*Credentials.ts`, one file per role). There is no backend. These accounts exist only to demonstrate the role-based flow. Do not reuse this pattern for real authentication.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project structure
 
-## Join the community
+```text
+app/
+  index.tsx            portal selection screen
+  login/               user, employee and admin login screens
+  dashboard/           user, employee and admin dashboards
+src/data/              demo accounts for each role
+```
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+More detail is in [ABOUT.md](ABOUT.md).
